@@ -39,6 +39,12 @@ bool tente = true;
 ****************************************************************************/
 unsigned int opc_button1 = MODE0 , opc_button2 = MODE4, opc = MODE0, TIME = 100;
 
+ // LEDs nos pinos 16 a 19
+ucPinNumber leds[] = {16, 17, 18, 19};  
+
+// Botões nos pinos 13 a 14 (como antes)
+ucPinNumber botoes[] = {13, 12, 15, 14}; 
+
 
 void disableWdt(void){
 	HWREG(WDT_WSPR) = 0xAAAA;
@@ -132,11 +138,7 @@ int count = 0;
 	Direction dir_led = OUTPUT, dir_button = INPUT;
  //ucPinNumber leds[] = {13, 12, 15, 14};  // LED pinos: UP, DOWN, LEFT, RIGHT
 
- // LEDs nos pinos 16 a 19
-ucPinNumber leds[] = {16, 17, 18, 19};  
 
-// Botões nos pinos 13 a 14 (como antes)
-ucPinNumber botoes[] = {13, 12, 15, 14}; 
     int contador_led = 0;
     int pontuacao = 0;
 
