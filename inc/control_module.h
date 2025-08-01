@@ -1,14 +1,12 @@
-#ifndef __CONTROL_MODULE_H
-#define __CONTROL_MODULE_H
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  control_module.h
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -18,6 +16,8 @@
  * =====================================================================================
  */
 
+#ifndef __CONTROL_MODULE_H
+#define __CONTROL_MODULE_H
 
 /*-----------------------------------------------------------------------------
  * @brief Control Module register & their coresponding offsets: TRM 9.3

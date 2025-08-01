@@ -1,15 +1,12 @@
-#ifndef UART_H_
-#define UART_H_
-
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  uart.h
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -18,6 +15,9 @@
  *
  * =====================================================================================
  */
+
+#ifndef UART_H_
+#define UART_H_
 
 #include "hw_types.h"
 #include "soc_AM335x.h"

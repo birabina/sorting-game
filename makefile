@@ -9,10 +9,10 @@ TFTPBOOT=/tftpboot/
 
 all: app
 
-app: start.o main.o gpio.o interruption.o timers.o memory.o uart.o menus.o pad.o control_module.o clock_module.o
-	$(CHAIN)-ld $(OBJ)start.o $(OBJ)main.o $(OBJ)gpio.o $(OBJ)memory.o $(OBJ)interruption.o $(OBJ)timers.o $(OBJ)uart.o $(OBJ)menus.o $(OBJ)pad.o $(OBJ)control_module.o $(OBJ)clock_module.o -T $(SRC)memmap.ld -o $(OBJ)main.elf
+app: start.o main.o gpio.o interruption.o timers.o game.o uart.o menus.o pad.o control_module.o clock_module.o
+	$(CHAIN)-ld $(OBJ)start.o $(OBJ)main.o $(OBJ)gpio.o $(OBJ)game.o $(OBJ)interruption.o $(OBJ)timers.o $(OBJ)uart.o $(OBJ)menus.o $(OBJ)pad.o $(OBJ)control_module.o $(OBJ)clock_module.o -T $(SRC)memmap.ld -o $(OBJ)main.elf
 	$(CHAIN)-objcopy $(OBJ)main.elf $(BIN)spl.boot -O binary
-	cp $(BIN)spl.boot $(TFTPBOOT)appTimer.bin
+	cp $(BIN)spl.boot $(TFTPBOOT)game.bin
 
 start.o: $(SRC)start.s
 	$(CHAIN)-as $(AFLAGS) $(SRC)start.s -o $(OBJ)start.o
@@ -29,8 +29,8 @@ interruption.o: $(SRC)interruption.c
 timers.o: $(SRC)timers.c                          
 	$(CHAIN)-gcc $(CFLAGS) $(IPATH) -c $(SRC)timers.c -o $(OBJ)timers.o
 
-memory.o: $(SRC)memory.c                          
-	$(CHAIN)-gcc $(CFLAGS) $(IPATH) -c $(SRC)memory.c -o $(OBJ)memory.o
+game.o: $(SRC)game.c                          
+	$(CHAIN)-gcc $(CFLAGS) $(IPATH) -c $(SRC)game.c -o $(OBJ)game.o
 
 uart.o: $(SRC)uart.c                          
 	$(CHAIN)-gcc $(CFLAGS) $(IPATH) -c $(SRC)uart.c -o $(OBJ)uart.o
@@ -48,17 +48,16 @@ clock_module.o: $(SRC)clock_module.c
 	$(CHAIN)-gcc $(CFLAGS) $(IPATH) -c $(SRC)clock_module.c -o $(OBJ)clock_module.o
 
 copy:
-	cp $(BIN)spl.boot $(TFTPBOOT)appTimer.bin
+	cp $(BIN)spl.boot $(TFTPBOOT)game.bin
 
 link:
-	ln -f $(TFTPBOOT)appGpio.bin $(TFTPBOOT)download.bin
+	ln -f $(TFTPBOOT)appGpio.bin $(TFTPBOOT)game.bin
 
 clean:
 	rm -rf $(OBJ)*.o
 	rm -rf $(OBJ)*.elf
 	rm -rf $(BIN)*.boot
-	rm $(TFTPBOOT)download.bin
-	rm $(TFTPBOOT)appTimer.bin
+	rm $(TFTPBOOT)game.bin
 
 dump:
 	$(CHAIN)-objdump -D $(OBJ)main.elf

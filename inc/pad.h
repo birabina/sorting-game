@@ -1,15 +1,12 @@
-#ifndef __PAD_H
-#define __PAD_H
-
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  pad.h
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -19,7 +16,8 @@
  * =====================================================================================
  */
 
-
+#ifndef __PAD_H
+#define __PAD_H
 
 #include "control_module.h"
 
@@ -45,4 +43,15 @@ void padSetMode(CONTROL_MODULE offset, pinmode_t mode);
 pinmode_t padGetMode(CONTROL_MODULE offset);
 
 #endif /* __PAD_H */
+
+#ifndef PAD_H
+#define PAD_H
+
+void up(void);
+void down(void);
+void left(void);
+void right(void);
+
+#endif
+
 

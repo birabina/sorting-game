@@ -1,15 +1,12 @@
-#ifndef __CLOCK_MODULE_H
-#define __CLOCK_MODULE_H
-
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  clock_module.h
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -19,6 +16,8 @@
  * =====================================================================================
  */
 
+#ifndef __CLOCK_MODULE_H
+#define __CLOCK_MODULE_H
 
 /*-----------------------------------------------------------------------------
  *  ENUM

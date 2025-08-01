@@ -1,14 +1,12 @@
-#include "timers.h"
-
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  timers.c
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -17,8 +15,9 @@
  *
  * =====================================================================================
  */
+#include "timers.h"
 
-#define DELAY_USE_INTERRUPT			1
+//#define DELAY_USE_INTERRUPT			1
 static bool flag_timer;
 
 /**
@@ -111,7 +110,34 @@ void timerEnable(Timer timer){
     default:
         break;
     }
-}/* -----  end of function timerEnable  ----- */
+}
+/*
+void timerReset(Timer timer) {
+    switch (timer) {
+        case TIMER2: HWREG(SOC_DMTIMER_2_REGS + DMTIMER_TCRR) = 0; break;
+        case TIMER3: HWREG(SOC_DMTIMER_3_REGS + DMTIMER_TCRR) = 0; break;
+        case TIMER4: HWREG(SOC_DMTIMER_4_REGS + DMTIMER_TCRR) = 0; break;
+        case TIMER5: HWREG(SOC_DMTIMER_5_REGS + DMTIMER_TCRR) = 0; break;
+        case TIMER6: HWREG(SOC_DMTIMER_6_REGS + DMTIMER_TCRR) = 0; break;
+        case TIMER7: HWREG(SOC_DMTIMER_7_REGS + DMTIMER_TCRR) = 0; break;
+        default: break;
+    }
+}
+
+unsigned int timerGetCount(Timer timer) {
+    switch (timer) {
+        case TIMER2: return HWREG(SOC_DMTIMER_2_REGS + DMTIMER_TCRR);
+        case TIMER3: return HWREG(SOC_DMTIMER_3_REGS + DMTIMER_TCRR);
+        case TIMER4: return HWREG(SOC_DMTIMER_4_REGS + DMTIMER_TCRR);
+        case TIMER5: return HWREG(SOC_DMTIMER_5_REGS + DMTIMER_TCRR);
+        case TIMER6: return HWREG(SOC_DMTIMER_6_REGS + DMTIMER_TCRR);
+        case TIMER7: return HWREG(SOC_DMTIMER_7_REGS + DMTIMER_TCRR);
+        default: return 0;
+    }
+}*/
+
+
+//* -----  end of function timerEnable  ----- */
 
 /* 
  * ===  FUNCTION  ======================================================================
@@ -380,7 +406,7 @@ void delay(unsigned int mSec,Timer timer){
                 while(HWREG(SOC_DMTIMER_5_REGS+DMTIMER_TCRR) < TIMER_1MS_COUNT);
 
                 /* Stop the timer */
-                HWREG(SOC_DMTIMER_TIMER5_REGS+DMTIMER_TCLR) &= ~(0x00000001u);
+                HWREG(SOC_DMTIMER_5_REGS+DMTIMER_TCLR) &= ~(0x00000001u);
 
                 mSec--;
             }

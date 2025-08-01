@@ -6,7 +6,7 @@
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -252,7 +252,20 @@ void GpioSetPinValue(gpioMod mod, ucPinNumber pin, Level value){
       		HWREG(addr_temp) &= val_temp;
    		}
 	}
-}/* -----  end of function gpioGetPinValue  ----- */
+}
+/*
+void ledON(gpioMod mod, ucPinNumber pin, ucPinNumber dummy) {
+    GpioSetPinValue(mod, pin, HIGH);
+}
+void ledOFF(gpioMod mod, ucPinNumber pin, ucPinNumber dummy) {
+    GpioSetPinValue(mod, pin, LOW);
+}
+int button_press(gpioMod mod, ucPinNumber pin) {
+    return GpioGetPinValue(mod, pin) ? 1 : 0;
+}
+
+
+/* -----  end of function gpioGetPinValue  ----- */
 
 unsigned int GpioGetPinValue(gpioMod mod, ucPinNumber pin){
   	unsigned int addr_temp;
@@ -376,4 +389,12 @@ int Pin_Interrup_Config(gpioMod gpio, ucPinNumber pin, GroupInterrup type){
     }
 
     return 1;
+}
+
+void ledON(ucPinNumber pin) {
+    GpioSetPinValue(GPIO1, pin, HIGH);
+}
+
+void ledOFF(ucPinNumber pin) {
+    GpioSetPinValue(GPIO1, pin, LOW);
 }

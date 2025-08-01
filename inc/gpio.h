@@ -1,15 +1,12 @@
-#ifndef GPIO_H_
-#define GPIO_H_
-
 /*
  * =====================================================================================
  *
- *       Filename:  gpio.c
+ *       Filename:  gpio.h
  *
  *    Description:  
  *
  *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
+ *        Created:  20/02/2022 10:50:03
  *       Revision:  none
  *       Compiler:  arm-none-eabi-gcc
  *
@@ -18,6 +15,9 @@
  *
  * =====================================================================================
  */
+
+#ifndef GPIO_H_
+#define GPIO_H_
 
 #include "clock_module.h"
 #include "control_module.h"
@@ -158,5 +158,9 @@ int Pin_Interrup_Config(gpioMod , ucPinNumber , GroupInterrup);
  *  Function prototype
  *-----------------------------------------------------------------------------*/
 
+ void ledON(ucPinNumber pin);
+void ledOFF(ucPinNumber pin);
 	
 #endif /*GPIO_H_ */
+
+

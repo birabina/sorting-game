@@ -1,27 +1,27 @@
+/*
+ * =====================================================================================
+ *
+ *       Filename:  interruption.h
+ *
+ *    Description:  
+ *
+ *        Version:  1.0
+ *        Created:  20/02/2022 10:50:03
+ *       Revision:  none
+ *       Compiler:  arm-none-eabi-gcc
+ *
+ *         Author: José Adrian 
+ *   Organization:  UFC-Quixadá
+ *
+ * =====================================================================================
+ */
+
 #ifndef INTERRUPTION_H_
 #define INTERRUPTION_H_
 
 #include "hw_types.h"
 #include "soc_AM335x.h"
 #include "gpio.h"
-/*
- * =====================================================================================
- *
- *       Filename:  gpio.c
- *
- *    Description:  
- *
- *        Version:  1.0
- *        Created:  20/02/2017 10:50:03
- *       Revision:  none
- *       Compiler:  arm-none-eabi-gcc
- *
- *         Author:  José Adrian Nascimento Silva
- *   Organization:  UFC-Quixadá
- *
- * =====================================================================================
- */
-
 
 /* Interrupt */
 #define INTC_BASE       						0x48200000
